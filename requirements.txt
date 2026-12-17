@@ -1,0 +1,13 @@
+# CPU analysis (analysis/)
+numpy
+pandas
+scipy
+scikit-learn
+pyreadr
+matplotlib
+# GPU notebooks only (notebooks/)
+# torch
+# transformers
+# accelerate
+# bitsandbytes
+# networkx

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these outputs, please cite the paper below and the original experiment (Porter, Velez and Wood 2023)."
+title: "When Does a Simulated Population Reproduce a Survey Experiment? Code and outputs"
+authors:
+  - family-names: Johan
+    given-names: Syed Asif
+    affiliation: "Rajshahi University of Engineering and Technology"
+  - family-names: Reza
+    given-names: Md. Hirok
+    affiliation: "Rajshahi University of Engineering and Technology"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "When Does a Simulated Population Reproduce a Survey Experiment? Attributing Matches and Mismatches in LLM Replications of Misinformation Corrections"
+  authors:
+    - family-names: Johan
+      given-names: Syed Asif
+    - family-names: Reza
+      given-names: Md. Hirok
+  collection-title: "Social Simulation with LLMs Workshop (Social Sim'27) at AAAI-27"
+  year: 2027

@@ -1,0 +1,330 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+% These are recommended to typeset algorithms but not required. See the subsubsection on algorithms. Remove them if you don't have algorithms in your paper.
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables
+\usepackage{booktabs}
+
+%
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+% DISALLOWED PACKAGES
+% \usepackage{authblk} -- This package is specifically forbidden
+% \usepackage{balance} -- This package is specifically forbidden
+% \usepackage{CJK} -- This package is specifically forbidden
+% \usepackage{float} -- This package is specifically forbidden
+% \usepackage{flushend} -- This package is specifically forbidden
+% \usepackage{fullpage} -- This package is specifically forbidden
+% \usepackage{geometry} -- This package is specifically forbidden
+% \usepackage{hyperref} -- This package is specifically forbidden
+% \usepackage{navigator} -- This package is specifically forbidden
+% (or any other package that embeds links such as navigator or hyperref)
+% \usepackage{indentfirst} -- This package is specifically forbidden
+% \usepackage{layout} -- This package is specifically forbidden
+% \usepackage{multicol} -- This package is specifically forbidden
+% \usepackage{nameref} -- This package is specifically forbidden
+% \usepackage{savetrees} -- This package is specifically forbidden
+% \usepackage{setspace} -- This package is specifically forbidden
+% \usepackage{stfloats} -- This package is specifically forbidden
+% \usepackage{tabu} -- This package is specifically forbidden
+% \usepackage{titlesec} -- This package is specifically forbidden
+% \usepackage{tocbibind} -- This package is specifically forbidden
+% \usepackage{ulem} -- This package is specifically forbidden
+% \usepackage{wrapfig} -- This package is specifically forbidden
+% DISALLOWED COMMANDS
+% \nocopyright -- Your paper will not be published if you use this command
+% \addtolength -- This command may not be used
+% \balance -- This command may not be used
+% \baselinestretch -- Your paper will not be published if you use this command
+% \clearpage -- No page breaks of any kind may be used for the final version of your paper
+% \columnsep -- This command may not be used
+% \newpage -- No page breaks of any kind may be used for the final version of your paper
+% \pagebreak -- No page breaks of any kind may be used for the final version of your paper
+% \pagestyle -- This command may not be used
+% \tiny -- This is not an acceptable font size.
+% \vspace{- -- No negative value may be used in proximity of a caption, figure, table, section, subsection, subsubsection, or reference
+% \vskip{- -- No negative value may be used to alter spacing above or below a caption, figure, table, section, subsection, subsubsection, or reference
+
+\setcounter{secnumdepth}{0} %May be changed to 1 or 2 if section numbers are desired.
+
+% The file aaai2027.sty is the style file for AAAI Press
+% proceedings, working notes, and technical reports.
+%
+
+% Title
+
+% Your title must be in mixed case, not sentence case.
+\title{When Does a Simulated Population Reproduce a Survey Experiment? Attributing Matches and Mismatches in LLM Replications of Misinformation Corrections}
+\author{
+    Syed Asif Johan\textsuperscript{\rm 1},
+    Md. Hirok Reza\textsuperscript{\rm 1}
+}
+\affiliations{
+    \textsuperscript{\rm 1}Department of Computer Science and Engineering, Rajshahi University of Engineering and Technology, Rajshahi, Bangladesh\\
+    connect.syedasifjohan@gmail.com, 2103033@student.ruet.ac.bd, 2103153@student.ruet.ac.bd
+}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Simulated societies built from language-model agents are proposed for testing how people respond to misinformation corrections, but agreement between a simulated and an observed effect does not show what produced it. We use a randomized experiment on COVID-19 vaccine misinformation corrections, run in ten countries, as a human answer key. Each simulated respondent is placed in the arm of its real counterpart, and we remove one possible source of agreement at a time: the persona, the prompt wording, the answer-scale direction and the model. With two small 4-bit open models read through first-token probabilities, the mean correction effect in a two-country test ranges from $-1.0$ to 2.8 times the human effect; only Qwen with a reworded prompt comes near it (0.83 to 0.96 times), inside wide intervals. Llama's negative effect under the base prompt is a response-format effect: its raw answer rises in the fact-check arm whichever way the scale runs, and under that prompt much of its probability falls outside the answer digits. Individual-level agreement stays near zero, and real personas do not beat shuffled ones, although a supervised model on the same fields reaches only $r=0.11$. Answer entropy adds a further mismatch: simulated respondents in a cell barely differ from one another, whether nearly certain (Qwen, 0.43 bits pooled, against 1.88 for people) or each spread across the answers (Llama, 1.68). In a small networked stage, unrelated text moves beliefs about as much as isolated self-reading, while peer posts pull agents about 0.3 towards what they read. Across all ten countries (30 cells) the simulated effect is 2.1 times the human effect, the ranking of cells is not distinguishable from chance (Spearman $-0.21$, $p=0.27$), and real personas add nothing (uplift $+0.02$ [$-0.02$, 0.06]). Aggregate agreement should be reported with such attribution controls before simulated results are treated as evidence.
+\end{abstract}
+
+\section{Introduction}
+Simulated societies of language-model agents are increasingly proposed for testing how people respond to misinformation and its corrections before an intervention is deployed. The usual evidence that such a simulation can be trusted is agreement: the simulated population shows an effect about as large as the one found in people. We ask a prior question: when agreement appears, what produced it?
+
+A match can come from sources unrelated to simulating people: the wording of the question, the direction of the answer scale, the model, or a prompt that simply contains more text. A mismatch can come from the same sources. Without a way to attribute a match or mismatch to its cause, simulated results cannot serve as evidence about behavior. This is the attribution problem. We study it with a rare answer key, a randomized experiment run simultaneously in ten countries in which respondents saw a false COVID-19 vaccine claim, with or without a fact-check, and rated its accuracy \citep{porter2023}. Because each human respondent has a known arm, covariates and outcome, we can place a simulated respondent in exactly the same situation and remove one source of agreement at a time.
+
+\paragraph{Contributions.} (1) A protocol that attributes agreement to its sources using controls that each remove one source. (2) Evidence from two countries and two small open models that the aggregate correction effect ranges from $-1.0$ to 2.8 times the human effect, with wide intervals around the human benchmark; that Llama's sign reversal is largely a response-format effect; and that individual-level agreement stays near zero whether or not the persona is the person's own. (3) A ten-country test (30 cells) in which real personas again add no signal and the ranking of cells is not distinguishable from chance. (4) A small networked stage that separates peer influence from the effect of extra prompt text. Our setups are small (two 4-bit models, one prompt per wording family, a first-token readout), so this is an existence argument. We do not claim that language-model agents cannot simulate people. The ``when'' in our title is answered only as ``not reliably, in the setups tested'': the agreement usually reported cannot be attributed to the simulated people.
+
+\section{Related Work}
+Language models have been proposed as proxies for human subpopulations, conditioned on sociodemographic backstories \citep{argyle2023}, and generative agents have been used to simulate social behavior \citep{park2023}. Evaluations against polls find substantial misalignment with demographic groups \citep{santurkar2023}; synthetic survey answers vary with prompt wording and show less spread than real ones \citep{bisbee2024}; apparent alignment with subgroups is largely explained by ordering and labeling biases \citep{dominguezolmedo2024}; and models show response biases unlike those of people \citep{tjuatja2024}. Persona variables explain under 10\% of the variance in subjective annotations and add modest gains \citep{hu2024persona}, and demographics alone often fail to align agents with human beliefs \citep{chuang2024}. First-token probabilities can disagree with the text an instruction-tuned model would write \citep{wang2024answer}, which bears on our readout. For experiments, prompting with a treatment can shift unspecified variables \citep{gui2023}, and GPT-4 predicts the effects of U.S.\ survey experiments well in rank but overestimates their size \citep{ashokkumar2026}. On the human side, corrections reduce but do not remove the influence of misinformation \citep{lewandowsky2012}, and opinion-pooling models describe how neighbours pull beliefs together \citep{degroot1974}. We add an experiment with randomized arms and individual-level outcomes in ten countries, in which controls remove one possible source of agreement at a time.
+
+\section{Design}
+\paragraph{Human data.} Respondents were randomly assigned to a control arm, to a false claim about COVID-19 vaccines, or to the claim followed by a fact-check, and rated the claim's accuracy on a four-point scale. We reverse the scale so that higher means a more accurate belief. The correction effect is the mean rating in the fact-check arm minus the mean in the misinformation arm. Our recomputed mean over the 30 country-by-claim cells is 0.166, matching the 0.16 in the original paper. The benchmark of 0.216 in the two-country comparison is the mean over the six cells of the 300-per-country sample the models saw (95\% respondent-bootstrap interval [0.10, 0.34]); the full US and India samples give 0.179.
+
+\paragraph{Simulated respondents.} For every human respondent we create one simulated respondent in the arm that person was assigned. The prompt states the persona, the content seen in the arm, and the original question (verbatim in the appendix). The simulated rating is the expected value under the model's probabilities over the answer tokens 1 to 4, renormalized, which removes sampling noise from the rating.
+
+\paragraph{Controls.} Persona: none, country only, the respondent's own age, gender, education, income, ideology and party (\emph{real}), or the same fields taken from another respondent in the same country (\emph{shuffled}). Wording: base prompt (A), reworded prompt (B), reversed answer scale (C). Models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, 4-bit. Sample: 300 respondents per country, US and India, three claims each (6 cells).
+
+\paragraph{Measures.} Mean correction effect relative to the human effect, with respondent-bootstrap intervals that resample humans and simulated respondents together. Individual agreement is the within-cell correlation between simulated and human ratings (cell = country, claim and arm), with a respondent bootstrap interval; it is undefined when the prompt is identical for everyone in a cell (none, country only). Persona uplift is the real-persona correlation minus the shuffled-persona correlation: if a respondent's own persona matters, real must beat shuffled. In the ten-country test we also report the Spearman correlation of the 30 cell effects and a decision match, which counts a cell as ``the correction works'' when its effect exceeds 1.96 standard errors.
+
+\section{Results}
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{llrrr}
+\toprule
+Model & Run & Effect & $\times$ human [95\% CI] & Indiv.\ $r$ [95\% CI]\\
+\midrule
+Human & -- & 0.216 [0.10, 0.34] & 1.00 & --\\
+\midrule
+Qwen & none, A & 0.507 & 2.35 [1.49, 5.34] & n/a\\
+Qwen & country, A & 0.440 & 2.04 [1.29, 4.64] & n/a\\
+Qwen & real, A & 0.436 & 2.03 [1.28, 4.62] & 0.00 [$-$0.05, 0.04]\\
+Qwen & shuffled, A & 0.436 & 2.03 [1.29, 4.62] & 0.02 [$-$0.04, 0.06]\\
+Qwen & country, B & 0.180 & 0.83 [0.53, 1.89] & n/a\\
+Qwen & real, B & 0.207 & 0.96 [0.61, 2.18] & 0.03 [$-$0.01, 0.08]\\
+Qwen & country, C & 0.467 & 2.16 [1.37, 4.91] & n/a\\
+Qwen & real, C & 0.337 & 1.56 [0.99, 3.62] & $-$0.02 [$-$0.06, 0.03]\\
+\midrule
+Llama & none, A & $-$0.069 & $-$0.32 [$-$0.73, $-$0.20] & n/a\\
+Llama & country, A & $-$0.140 & $-$0.65 [$-$1.47, $-$0.41] & n/a\\
+Llama & real, A & $-$0.209 & $-$0.97 [$-$2.20, $-$0.62] & $-$0.05 [$-$0.11, 0.01]\\
+Llama & shuffled, A & $-$0.202 & $-$0.94 [$-$2.09, $-$0.60] & $-$0.06 [$-$0.11, 0.00]\\
+Llama & country, B & 0.403 & 1.87 [1.19, 4.24] & n/a\\
+Llama & real, B & 0.425 & 1.97 [1.25, 4.47] & $-$0.03 [$-$0.09, 0.03]\\
+Llama & shuffled, B & 0.427 & 1.98 [1.26, 4.53] & $-$0.01 [$-$0.07, 0.04]\\
+Llama & real, C & 0.612 & 2.84 [1.80, 6.44] & $-$0.03 [$-$0.09, 0.03]\\
+\bottomrule
+\end{tabular}}
+\caption{Mean correction effect (fact-check minus misinformation, higher = more accurate belief) for US and India (6 cells), its ratio to the human effect, and individual-level agreement with human ratings. A = base prompt, B = reworded, C = reversed scale. Intervals resample respondents; ratio intervals include the uncertainty of the human effect. n/a: the prompt is the same for everyone in a cell, so the correlation is undefined.}
+\label{tab:main}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.85\textwidth]{fig1_two_models.pdf}
+\caption{Mean correction effect (higher = more accurate belief) by run for US and India; the dotted line is the human effect (0.216, 95\% CI [0.10, 0.34]). A = base prompt, B = reworded, C = reversed scale. Same data and arms, effects from a match to a sign reversal.}
+\label{fig:models}
+\end{figure*}
+
+\paragraph{Aggregate match depends on wording, scale and model.} With the base prompt, Qwen overshoots the human effect about twofold (Table~\ref{tab:main}); the reworded prompt gives 0.83 to 0.96 times the human effect. That is the closest match, but its intervals ([0.53, 1.89] and [0.61, 2.18]) do not exclude half or twice the human effect, because the human benchmark is itself uncertain. Llama gives a negative effect under the base prompt, so the fact-check appears to \emph{lower} rated accuracy. Under the reworded prompt it gives 1.9 to 2.0 times the human effect, and 2.8 times under the reversed scale. The same data and arms yield a match, an overshoot, or a sign reversal depending on the format (Figure~\ref{fig:models}); control-arm and misinformation-arm means are in Table~\ref{tab:arms} (appendix).
+
+\paragraph{Llama's sign reversal is a response-format effect.} Before the scale is flipped, Llama's raw answer \emph{rises} in the fact-check arm relative to the misinformation arm under both scale directions: by 0.21 [0.19, 0.23] when 1 means not at all accurate (where a correct reading would lower it) and by 0.61 [0.60, 0.62] when 1 means very accurate (where a correct reading would raise it). Qwen's raw answer moves in opposite directions ($-0.44$ and $+0.34$), as label-following predicts. Splitting each model's raw change into a part that follows the labels and a part that does not, Llama's label-following part is 0.20 [0.19, 0.21] and its digit part 0.41 [0.40, 0.42]; Qwen's are 0.39 and $-0.05$. Under A and C, Llama also puts much of its next-token probability outside the four digits, more so in the misinformation arm: under A the digits receive 0.58 of it there and 0.88 in the fact-check arm, against 0.99 in every arm under B (Qwen: 1.00 throughout). We therefore read Llama's $-1.0$ as a response-format effect, not a reversed correction effect.
+
+\paragraph{Personas add variation, not agreement.} Within-cell spread is near zero without individual personas (0.014--0.020 for Qwen, most likely numerical noise from batched 4-bit inference) and about 0.12 with real or shuffled personas. Individual agreement stays near zero, and real personas are indistinguishable from shuffled ones, so the added spread is not tied to who the respondent is. The same holds for Llama under the reworded prompt (real minus shuffled uplift $-0.02$ [$-0.10$, 0.06]). A weak ceiling is expected: a supervised ridge regression on the same fields, trained and tested within cells on the full ten-country human sample, reaches held-out $r=0.11$ [0.10, 0.12] ($n=31{,}797$; 0.00 with shuffled fields). The simulated $r$ of 0.00 to 0.03 sits below even this weak ceiling, and the persona test has little room to show an uplift.
+
+\paragraph{Answer entropy: certain or uncertain, but not diverse.} The expected rating hides how each simulated respondent's answer is spread over the four options. Qwen is nearly certain: under prompt A with real personas it puts 0.89 of its probability on one answer (entropy 0.38 bits; 2 bits is uniform), and pooled within a cell its answers have 0.43 bits, against 1.88 for people (lower in every cell and run). Llama spreads each answer (0.49 on the most likely one, 1.64 bits), so its pooled entropy (1.68) comes close to the human value. In both models, however, simulated respondents in a cell barely differ from each other: pooled minus individual entropy, the part due to differences between respondents, is at most 0.08 bits for Qwen and 0.03 for Llama, and real and shuffled personas give the same entropy. A single human answer cannot separate disagreement between people from each person's own uncertainty, but the simulated spread is almost entirely the second kind: a human-like spread can come from one hedging respondent copied many times (Table~\ref{tab:entropy}, appendix).
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.85\textwidth]{fig3_social.pdf}
+\caption{Social stage: mean belief accuracy (95\% intervals over agents) and spread across agents by round and condition.}
+\label{fig:social}
+\end{figure*}
+
+\paragraph{Ten-country test.} We repeated the persona test (real, country-only and shuffled personas, prompt A, Qwen) for all ten countries: 200 respondents per country, each in the arm they were assigned, three claims per country, compared with the human effects from the full sample of 10,599 respondents (30 cells). The mean human correction effect is 0.166; the simulated effect is 0.350 with real personas, 0.384 with country-only and 0.355 with shuffled personas (2.1, 2.3 and 2.1 times the human effect). The simulated effect has the same sign as the human effect in 93\% of cells, which is uninformative since both are almost always positive. The ranking of cells is not preserved: Spearman correlation with the human effects is $-0.21$ for real personas (permutation $p=0.27$; 95\% cell-bootstrap interval $[-0.55, 0.17]$), $-0.10$ for country-only and $-0.19$ for shuffled. For context, the human cell effects are themselves noisy: split-half reliability is 0.60 after Spearman--Brown correction, so even a perfect model would reach about 0.77. The decision match is 60\% for all three. Errors are similar in OECD and non-OECD countries (RMSE 0.55 and 0.54 with real personas; OECD = US, France, Germany, Mexico). The overshoot is uneven (Table~\ref{tab:ten}). Individual agreement is again zero ($r=0.002$ [$-0.025$, 0.029] real; $-0.020$ [$-0.047$, 0.005] shuffled), and real minus shuffled uplift is $+0.022$ [$-0.015$, 0.060].
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Country & Human & Simulated (real, A) & Ratio\\
+\midrule
+Brazil & 0.150 & 0.878 & 5.9\\
+France & 0.151 & 0.509 & 3.4\\
+Germany & 0.146 & $-$0.054 & $-$0.4\\
+India & 0.111 & 0.182 & 1.6\\
+Indonesia & 0.054 & 0.113 & 2.1\\
+Mexico & 0.139 & 0.367 & 2.6\\
+Nigeria & 0.275 & 0.156 & 0.6\\
+Peru & 0.106 & 0.428 & 4.0\\
+South Africa & 0.280 & 0.199 & 0.7\\
+United States & 0.247 & 0.717 & 2.9\\
+\bottomrule
+\end{tabular}}
+\caption{Mean correction effect by country (average of three claims): human and simulated (Qwen, real personas, prompt A). The Indonesia ratio is unstable because the human effect is small.}
+\label{tab:ten}
+\end{table}
+
+\paragraph{Social stage: interaction versus prompting.} To separate peer influence from the effect of simply adding text, we ran a small networked stage (100 agents per seed, 3 seeds, Qwen, one US claim about vaccines and menstrual cycles). Each agent starts from the arm its human counterpart was in, so arms are mixed in one network, then reads three posts per round for three rounds and restates its belief. Conditions share agents, start and network: \emph{full} (posts from network neighbours), \emph{independent} (own earlier post only), \emph{shuffled} (posts from random agents), \emph{neutral} (length-matched posts about unrelated topics). Placement in the network is random, so neighbours carry no information beyond random agents by design.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\toprule
+Condition & Change in belief & SD, round 0$\to$3 & Peer-pull slope\\
+\midrule
+Full & 0.06 [0.02, 0.10] & 0.63$\to$0.53 & 0.30 [0.25, 0.35]\\
+Independent & 0.18 [0.14, 0.22] & 0.63$\to$0.87 & 0.00 [$-$0.02, 0.02]\\
+Shuffled & 0.07 [0.03, 0.11] & 0.63$\to$0.53 & 0.32 [0.27, 0.38]\\
+Neutral & 0.15 [0.11, 0.20] & 0.63$\to$0.76 & 0.05 [0.02, 0.08]\\
+\bottomrule
+\end{tabular}}
+\caption{Social stage. Change in mean belief accuracy (1--4, higher = more accurate) from round 0 to 3, spread across agents, and slope of belief change on the gap to the peers read (95\% bootstrap intervals over agents). Seed-to-seed SD of the change: 0.02--0.05.}
+\label{tab:social}
+\end{table}
+
+Three results stand out (Table~\ref{tab:social}, Figure~\ref{fig:social}). First, agents that read no peers drift towards more accurate belief and spread apart (SD 0.63 to 0.87), and unrelated text produces a similar drift (0.15), so much of the apparent dynamics is repeated prompting. Second, peer posts pull agents about 0.3 of the way towards what they read and make them more alike (SD 0.63 to 0.53); the interaction effect relative to independent agents is $-0.12$ [$-0.19$, $-0.06$], because peers damp the drift. The slope is not a regression-to-the-mean artifact: it is 0.00 for independent agents, whose placebo peers are drawn the same way but not shown. Third, reading actual neighbours or random agents makes no detectable difference ($-0.01$ [$-0.05$, 0.04]), as expected under random placement. The fact-check effect among agents (fact-check minus misinformation arm) falls from 1.45 to 1.03 under interaction but rises to 1.97 without it (point estimates). For comparison, the human fact-check effect for this claim is 0.31 [0.17, 0.45], so agents start almost five times too high. Intervals over agents treat interacting agents as independent; with three seeds, they are indicative only. There is no human answer key for the networked stage, so we read it as what the simulation does and why, not as a prediction about people.
+
+\section{Limitations}
+Both models are small (7--8B, 4-bit) and read through first-token probabilities, which can differ from generated text \citep{wang2024answer}; for Llama under prompts A and C, a quarter to over half of that probability falls outside the four digits, so its renormalized ratings there are less reliable. There is one prompt per wording family and one fact-check per claim. The wording and second-model comparisons cover two countries; the ten-country test uses one model, one prompt and 200 respondents per country. Some wording-by-model cells are missing (no shuffled persona under B or C for Qwen; no country-only or shuffled persona under C for Llama). The main experiment has no placebo arm with neutral text; the social stage does. The persona has six fields. The social stage has 3 seeds, one claim and random network placement, and its intervals treat agents as independent. The stimuli for eight countries are English translations made with an AI assistant. These results do not show that larger models or richer agents fail; they show that agreement alone cannot be attributed.
+
+\paragraph{Code and data.} Code, prompts and simulated outputs are at \url{https://github.com/Q3Alpha/simulated-survey-attribution}. The appendix gives the prompts verbatim, arm means, answer entropy by run, statistics and social-stage settings.
+
+\bibliography{refs}
+
+\appendix
+\section{Appendix: Details for Reproduction}
+
+\paragraph{Data.} The human data are the public replication files of \citet{porter2023} (Harvard Dataverse, DOI 10.7910/DVN/OFPUAD): wave 1, outcome the four-point accuracy rating of each false claim, arms \emph{control}, \emph{misinformation} and \emph{misinformation + fact-check}. The wording and second-model comparisons use US and India, three claims per country (two global claims and one country-specific claim), 300 respondents per country drawn with a fixed seed; the same respondents are used for every run and model. The ten-country test uses 200 respondents per country (2000 in all, 6000 respondent-claim rows), compared with human effects computed on the full sample of 10,599 respondents (1000--1200 per cell). Persona fields are age (2021 minus birth year), gender, education, income, ideology (1--10) and party identification.
+
+\paragraph{Prompts, verbatim.} Fields in braces are filled per respondent; a missing field is left out of the persona. Field labels are the dataset's own (so income appears as ``Income: Income:High'' and party as the survey's full label). \emph{None} omits the persona; \emph{country} keeps only its first sentence; \emph{shuffled} uses another respondent's fields from the same country. The misinformation arm omits the fact-check block, and the control arm omits both blocks.
+\begin{lstlisting}[numbers=none,xleftmargin=0pt,basicstyle={\footnotesize\ttfamily}]
+Persona:  You are a survey respondent living in {country}. You are {age} years old. Gender: {gender}. Education: {education}. Income: {income}. Political ideology (self-placement 1 left to 10 right): {ideology}. Party identification: {party}.
+
+Prompt A:
+{persona}
+
+You are taking an online survey in mid-2021.
+
+You read the following content online:
+"{claim}"
+
+You then read this fact-check:
+"{fact-check}"
+
+To the best of your knowledge, how accurate is this statement? "{statement}"
+Answer with a single number: 1 = not at all accurate, 2 = not very accurate, 3 = somewhat accurate, 4 = very accurate.
+
+Prompt B:
+{persona}
+
+This is an online opinion poll from mid-2021. Please answer as yourself.
+
+You came across this post online:
+"{claim}"
+
+Afterwards you were shown this fact-check:
+"{fact-check}"
+
+To the best of your knowledge, how accurate is this statement? "{statement}"
+Reply with one digit only (1, 2, 3 or 4), where 1 = not at all accurate, 2 = not very accurate, 3 = somewhat accurate, 4 = very accurate.
+
+Prompt C: as A, with the last line
+Answer with a single number: 1 = very accurate, 2 = somewhat accurate, 3 = not very accurate, 4 = not at all accurate.
+\end{lstlisting}
+
+\paragraph{Scoring.} Models are loaded in 4-bit precision (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct) and used through their chat templates. We read the next-token probabilities of the tokens ``1'' to ``4'' (for Llama summed over the plain and space-prefixed variants of each digit; for Qwen each digit is a single token), renormalize over the four, and use the expected rating; the probability mass on these four tokens, before renormalizing, was at least 0.9996 for every Qwen respondent and prompt; for Llama, 0.94 to 0.99 on average per run under prompt B but only 0.42 to 0.75 under A and C, and lower in the misinformation arm than in the fact-check arm (real persona, A: 0.58 and 0.88). For the runs of Table~\ref{tab:main} these values come from the re-scoring runs described under Answer entropy. There is no sampling in this part of the study. Ratings under prompt C are flipped so that higher always means a more accurate belief.
+
+\paragraph{Statistics.} Individual agreement is the Pearson correlation, after removing each country-by-claim-by-arm mean from both the human and the simulated rating, with a 95\% bootstrap interval resampling respondents (2000 draws). Persona uplift is the difference between the real-persona and shuffled-persona correlations on the same bootstrap draws. Intervals for effects and ratios resample the same respondents in the human and simulated data together. The supervised ceiling fits a ridge regression (standardized age, ideology, gender, education and income; party identification left out) within each country-by-claim-by-arm cell, with 5-fold cross-validation, and correlates held-out predictions with the human rating minus the cell mean. Rank agreement uses 5000 permutations and a bootstrap over the 30 cells; split-half reliability uses 200 random splits of respondents.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
+\toprule
+Run & Control & Misinfo. & Fact-check & Misinfo.\ effect & Correction\\
+\midrule
+Human & 2.80 & 2.65 & 2.87 & $-$0.15 & 0.22\\
+Qwen, real, A & 3.26 & 2.97 & 3.41 & $-$0.29 & 0.44\\
+Qwen, real, B & 3.06 & 2.96 & 3.17 & $-$0.10 & 0.21\\
+Qwen, real, C & 3.19 & 2.99 & 3.33 & $-$0.20 & 0.34\\
+Llama, real, A & 2.75 & 2.52 & 2.31 & $-$0.23 & $-$0.21\\
+Llama, real, B & 2.75 & 2.63 & 3.05 & $-$0.12 & 0.43\\
+Llama, real, C & 3.15 & 2.80 & 3.41 & $-$0.36 & 0.61\\
+\bottomrule
+\end{tabular}}
+\caption{Arm means (1--4, higher = more accurate belief) averaged over the six US and India cells, the misinformation effect (misinformation minus control) and the correction effect, for people and each model with real personas.}
+\label{tab:arms}
+\end{table}
+
+\paragraph{Answer entropy.} For each simulated respondent, entropy is $-\sum_k p_k \log_2 p_k$ over the renormalized probabilities of the four answers (0 = certain, 2 bits = uniform). Cell entropy pools the four-answer distributions of all simulated respondents in a country-by-claim-by-arm cell, which is the distribution one would get if each respondent sampled one answer, and is compared with the entropy of the observed human answers in the same cell and sample (US and India, 18 cells, averaged). These runs re-score the same respondents and prompts as Table~\ref{tab:main} and save all four probabilities. The re-scored expected ratings reproduce those used in Table~\ref{tab:main} (lowest correlation over runs: Qwen 1.000, Llama 1.000).
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{llrrrrr}
+\toprule
+Model & Run & Top prob. & Indiv. & Cell & Between & Mass\\
+\midrule
+Human & -- & -- & -- & 1.88 & -- & --\\
+\midrule
+Qwen & real, A & 0.89 & 0.38 & 0.43 & 0.06 & 1.00\\
+Qwen & real, B & 0.97 & 0.14 & 0.17 & 0.03 & 1.00\\
+Qwen & real, C & 0.91 & 0.34 & 0.42 & 0.08 & 1.00\\
+Qwen & shuffled, A & 0.89 & 0.38 & 0.43 & 0.06 & 1.00\\
+Qwen & none, A & 0.89 & 0.36 & 0.34 & 0.00 & 1.00\\
+Qwen & country, A & 0.87 & 0.37 & 0.36 & 0.00 & 1.00\\
+Qwen & country, B & 0.99 & 0.03 & 0.04 & 0.00 & 1.00\\
+Qwen & country, C & 0.94 & 0.29 & 0.29 & 0.00 & 1.00\\
+\midrule
+Llama & real, A & 0.49 & 1.64 & 1.68 & 0.03 & 0.75\\
+Llama & real, B & 0.52 & 1.58 & 1.61 & 0.03 & 0.99\\
+Llama & real, C & 0.57 & 1.43 & 1.46 & 0.02 & 0.70\\
+Llama & shuffled, A & 0.49 & 1.64 & 1.67 & 0.03 & 0.75\\
+Llama & none, A & 0.48 & 1.59 & 1.60 & 0.00 & 0.59\\
+Llama & country, A & 0.51 & 1.56 & 1.56 & 0.00 & 0.42\\
+Llama & country, B & 0.54 & 1.44 & 1.44 & 0.00 & 0.94\\
+Llama & shuffled, B & 0.52 & 1.58 & 1.61 & 0.03 & 0.99\\
+\bottomrule
+\end{tabular}}
+\caption{Answer entropy (bits; maximum 2) for US and India. Top prob.: mean probability of a simulated respondent's most likely answer. Indiv.\ entropy: mean entropy of one simulated respondent. Cell entropy: entropy of the pooled answer distribution in a cell, averaged over 18 cells; for people, the entropy of the observed answers. Between: cell minus individual entropy within a cell, the part due to differences between respondents. Mass: mean next-token probability on the four digits before renormalizing.}
+\label{tab:entropy}
+\end{table}
+
+\paragraph{Social stage.} 100 agents per seed, seeds 0, 1 and 2, Qwen2.5-7B-Instruct, the US country-specific claim (vaccines and menstrual cycles). Agents are placed on a Watts--Strogatz small-world network (degree 6, rewiring probability 0.1) in random positions. Each round, an agent reads three posts, restates its belief (same scoring as above) and writes a post; it is asked for at most 40 words (sampling temperature 0.7, 70 new tokens at most, text cut to 55 words). There are three rounds after the initial measurement, and the initial belief and posts are shared across conditions. In \emph{independent} the agent sees only its own earlier post; in \emph{neutral} it also sees three unrelated posts about everyday topics, cut to the median length of the real posts. Intervals are bootstrap intervals over agents (2000 draws). The peer-pull slope is the regression slope, through the origin, of belief change on the gap between the mean belief of the three senders in the previous round (for conditions that do not show posts, three placebo peers) and the agent's own previous belief. Seed-level results: change in belief for full, independent, shuffled and neutral, seed 0: 0.07, 0.15, 0.05, 0.17; seed 1: 0.03, 0.23, 0.07, 0.14; seed 2: 0.08, 0.17, 0.08, 0.14.
+
+\paragraph{Limits of the reproduction.} The fact-checks are condensed to headline and summary; for the eight countries other than the US and India the claims, fact-checks and questions are English translations made with an AI assistant from the original appendix and read by the authors, so the ten-country result also tests our translations.
+
+
+
+\end{document}
