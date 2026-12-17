@@ -79,4 +79,4 @@ Code: MIT (see `LICENSE`). Simulated outputs, stimuli notes and paper text: CC B
 
 ## Contact
 
-Syed Asif Johan (connect.syedasifjohan@gmail.com), Department of Computer Science and Engineering, Rajshahi University of Engineering and Technology, Bangladesh.
+Syed Asif Johan (2103033@student.ruet.ac.bd), Department of Computer Science and Engineering, Rajshahi University of Engineering and Technology, Bangladesh.
